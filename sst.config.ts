@@ -195,6 +195,10 @@ export default $config({
                 "iam:ListRolePolicies",
                 "iam:AttachRolePolicy", "iam:DetachRolePolicy",
                 "iam:ListAttachedRolePolicies",
+                // Le provider AWS appelle ListInstanceProfilesForRole avant tout
+                // DeleteRole, pour détacher le rôle de ses instance profiles.
+                // Sans cette action, la suppression d'un rôle échoue en AccessDenied.
+                "iam:ListInstanceProfilesForRole",
                 "iam:PassRole",
                 // Managed policies (nécessaire pour la politique deny-all du budget)
                 "iam:CreatePolicy", "iam:GetPolicy", "iam:GetPolicyVersion",
