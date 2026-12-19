@@ -14,8 +14,7 @@
     "deploy:dev": "sst deploy --stage dev",
     "gen:og": "node scripts/generate-og.mjs",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "mcp": "tsx mcp-server.ts"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -23,7 +22,6 @@
     "@dyscolor/syllabify-fr-wasm": "^0.10.1"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.14",
     "sharp": "^0.35.6",

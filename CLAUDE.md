@@ -16,7 +16,6 @@ npm run build        # build Astro → dist/
 npm run preview      # prévisualiser le build
 npm test             # vitest run (suite complète)
 npm run test:watch   # vitest en mode watch
-npm run mcp          # démarrer le serveur MCP local (tsx)
 ```
 
 ## Architecture
@@ -26,10 +25,10 @@ src/lib/engine.ts          ← point d'entrée unique vers le WASM
   └─ importe de @dyscolor/syllabify-fr-wasm
 
 astro.config.mjs           ← alias Vite : @dyscolor/syllabify-fr → engine.ts
-                             (browser uniquement — le serveur MCP utilise tsx
-                              et résout @dyscolor/syllabify-fr via le workspace)
+                             (browser uniquement — les tests résolvent
+                              @dyscolor/syllabify-fr via le workspace)
 
-packages/syllabify-fr/    ← implémentation TypeScript pure (MCP server, tests)
+packages/syllabify-fr/    ← implémentation TypeScript pure (tests)
 packages/                  ← plus de syllabify-fr-wasm ici (géré par npm)
 
 sst.config.ts              ← CSP inclut 'wasm-unsafe-eval' (requis pour WebAssembly)

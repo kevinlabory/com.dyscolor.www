@@ -49,7 +49,7 @@ src/
   styles/     global.css
   pages/      index.astro
 packages/
-  syllabify-fr/   implémentation TypeScript pure (MCP server, tests)
+  syllabify-fr/   implémentation TypeScript pure (tests)
 public/
   fonts/      Luciole-Regular.woff2 · Luciole-Bold.woff2
   sw-register.js · og-image.png · favicon.svg · manifest.webmanifest
