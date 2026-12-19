@@ -6,7 +6,6 @@ dist/
 !.env.example
 .DS_Store
 .claude/settings.local.json
-.mcp.json
 *.log
 .sst/
 .sst/platform/

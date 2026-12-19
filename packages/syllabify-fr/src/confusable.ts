@@ -6,7 +6,7 @@ const BDPQ = new Set(['b', 'd', 'p', 'q', 'B', 'D', 'P', 'Q']);
 const MNU  = new Set(['m', 'n', 'u', 'M', 'N', 'U']);
 const ALL  = new Set([...BDPQ, ...MNU]);
 
-// Fallback pur TS (utilisé par le serveur MCP et les tests).
+// Fallback pur TS (utilisé par les tests).
 // Le browser utilise l'implémentation WASM via l'alias Vite @dyscolor/syllabify-fr → engine.ts.
 export function getConfusableIndices(word: string, preset: ConfusablePreset): Set<number> {
   if (!word) return new Set();
