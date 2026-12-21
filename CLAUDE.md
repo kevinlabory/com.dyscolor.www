@@ -117,6 +117,18 @@ git push origin v0.2.0
 > `--no-git-tag-version` empêche `npm version` de créer le tag localement —
 > on le crée manuellement après le merge pour qu'il pointe sur le squash commit.
 
+## Overrides npm
+
+`package.json` contient un bloc `overrides` pour corriger des vulnérabilités
+dans des dépendances transitives que l'on ne contrôle pas directement :
+
+| Paquet | Version forcée | Raison | Retirer quand |
+|--------|----------------|--------|---------------|
+| `css-what` | `^8.1.0` | 3 advisories modérées (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) sur `css-what` < 8.1.0, tiré par `astro` → `svgo` → `css-select` | `svgo` et `css-select` dépendront de `css-what` ^8.1.0 |
+
+Après toute mise à jour de `astro` ou `svgo`, vérifier si un override est
+devenu inutile (`npm ls css-what`, puis `npm audit` sans l'override).
+
 ## Mettre à jour le moteur WASM
 
 Le binaire WASM n'est plus commité dans ce repo. Pour passer à une nouvelle
