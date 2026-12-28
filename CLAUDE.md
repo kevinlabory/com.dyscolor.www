@@ -125,9 +125,12 @@ dans des dépendances transitives que l'on ne contrôle pas directement :
 | Paquet | Version forcée | Raison | Retirer quand |
 |--------|----------------|--------|---------------|
 | `css-what` | `^8.1.0` | 3 advisories modérées (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) sur `css-what` < 8.1.0, tiré par `astro` → `svgo` → `css-select` | `svgo` et `css-select` dépendront de `css-what` ^8.1.0 |
+| `domutils` | `^4.1.2` | 6 advisories hautes (GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp, GHSA-67qx-9g9r-35qr) sur `domutils` <= 4.0.2, tiré par `astro` → `svgo` → `css-select` | `css-select` dépendra de `domutils` ^4.1.2 |
+| `css-select` | `^7.0.0` | Nécessaire pour `domutils` ^4 : `css-select` 6 épingle `domutils` ^3.2.2 | `svgo` dépendra de `css-select` ^7 |
 
 Après toute mise à jour de `astro` ou `svgo`, vérifier si un override est
-devenu inutile (`npm ls css-what`, puis `npm audit` sans l'override).
+devenu inutile (`npm ls css-what domutils css-select`, puis `npm audit` sans
+l'override).
 
 ## Mettre à jour le moteur WASM
 
